@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet Hour ✿ 甜點時光 | 日系手作甜點小屋</title>
+
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 載入 Google Fonts 日系圓體與手寫可愛字體 (Zen Maru Gothic + Kiwi Maru + Quicksand) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Quicksand:wght@500;600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- 載入 FontAwesome 圖示庫 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- 自訂 Tailwind 設定與日系平成風色彩變數 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFDF8',        /* 奶油白底色 */
+            milktea: '#FDF3E7',      /* 柔奶茶卡片底 */
+            strawberry: '#E85A71',   /* 草莓焦糖紅主色 */
+            strawberryLight: '#FFDCE2', /* 草莓牛奶粉點綴 */
+            choco: '#6E4E3D',        /* 暖可可棕文字與虛線框 */
+            chocoLight: '#9C7B6A',   /* 淺焦糖棕副文字 */
+            butter: '#FFEBA8'        /* 奶油黃小標籤 */
+          },
+          fontFamily: {
+            sans: ['"Zen Maru Gothic"', '"Quicksand"', 'sans-serif'],
+            hand: ['"Kiwi Maru"', '"Zen Maru Gothic"', 'serif'],
+            en: ['"Quicksand"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================
+       日系平成復古風 (Heisei Retro) 自訂樣式與點點紋理
+       ========================================================= */
+    :root {
+      --bg-cream: #FFFDF8;
+      --dot-pink: #F7C5CE;
+      --dot-brown: #E6D3C3;
+      --choco: #6E4E3D;
+      --strawberry: #E85A71;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      /* 經典平成風雙色小點點背景 (Polka Dot Pattern) */
+      background-image: 
+        radial-gradient(var(--dot-pink) 2.2px, transparent 2.2px),
+        radial-gradient(var(--dot-brown) 2px, transparent 2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      color: var(--choco);
+      letter-spacing: 0.05em;
+      line-height: 1.75;
+    }
+
+    /* 可愛点点緞帶裝飾條 */
+    .polka-ribbon {
+      background-color: #FFDCE2;
+      background-image: radial-gradient(#FFFFFF 2.5px, transparent 2.5px);
+      background-size: 16px 16px;
+    }
+
+    /* 購物車加入時的可愛跳動動畫 */
+    @keyframes cartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.22) rotate(-6deg); }
+      70% { transform: scale(0.95) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .cart-bounce {
+      animation: cartPop 0.45s ease;
+    }
+
+    /* 奶茶點點相框背景 */
+    .polka-milktea {
+      background-color: #FDF3E7;
+      background-image: radial-gradient(#E8C8B0 2px, transparent 2px);
+      background-size: 20px 20px;
+    }
+
+    /* 平成風立體小糖果陰影 (硬邊柔和陰影，超有 2000s 日系雜貨感) */
+    .cute-shadow {
+      box-shadow: 0 6px 0 #EBD6C5;
+    }
+    .cute-shadow-pink {
+      box-shadow: 0 5px 0 #F4B8C2;
+    }
+
+    /* 甜點卡片懸浮可愛搖晃 + 微浮起效果 */
+    .retro-card {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    .retro-card:hover {
+      transform: translateY(-6px) rotate(-0.8deg);
+      box-shadow: 0 10px 0 #E5C7B2;
+    }
+    .retro-card:hover .card-photo {
+      transform: scale(1.06);
+    }
+    .card-photo {
+      transition: transform 0.5s ease;
+    }
+
+    /* 輪播圖淡入動畫 */
+    .hero-slide {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* FAQ 手風琴展開過渡 */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .faq-box.open .faq-content {
+      max-height: 200px;
+    }
+    .faq-box.open .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* 品牌可愛加載過場動畫 (Preloader) */
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); }
+      50% { transform: translateY(-10px) rotate(3deg) scale(1.08); }
+    }
+    @keyframes loadingBar {
+      0% { width: 0%; }
+      60% { width: 75%; }
+      100% { width: 100%; }
+    }
+    .loader-logo-anim {
+      animation: logoFloat 1.1s ease-in-out infinite;
+    }
+    .loader-bar-fill {
+      animation: loadingBar 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    #page-preloader {
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    #page-preloader.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* 滿屏可愛甜點 Emoji 傾瀉而下動畫 */
+    @keyframes dessertFall {
+      0% {
+        transform: translateY(-60px) rotate(0deg) scale(0.85);
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(108vh) rotate(380deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+    .falling-emoji {
+      position: fixed;
+      top: -50px;
+      z-index: 9999;
+      pointer-events: none;
+      user-select: none;
+      animation-name: dessertFall;
+      animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      animation-fill-mode: forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-strawberryLight selection:text-choco">
+
+  <!-- =========================================================
+       0. 進入網頁時的可愛品牌加載過場動畫 (Preloader)
+       ========================================================= -->
+  <div id="page-preloader" class="fixed inset-0 z-[100] bg-cream flex flex-col items-center justify-center p-6" style="background-image: radial-gradient(#F7C5CE 2.5px, transparent 2.5px); background-size: 32px 32px;">
+    <div class="bg-white/95 rounded-[32px] p-8 sm:p-10 border-2 border-dashed border-choco/40 cute-shadow flex flex-col items-center text-center space-y-4 max-w-xs w-full">
+      <!-- 跳動的可愛品牌 Logo 圓徽章 -->
+      <div class="loader-logo-anim w-20 h-20 rounded-full bg-strawberry text-white flex flex-col items-center justify-center cute-shadow-pink border-4 border-strawberryLight">
+        <i class="fa-solid fa-cake-candles text-3xl"></i>
+      </div>
+      <div class="space-y-1">
+        <p class="font-en font-bold text-xl text-choco">
+          Sweet Hour <span class="text-strawberry">✿</span>
+        </p>
+        <p class="font-hand text-xs text-chocoLight">正在為你準備剛出爐的甜點... ♪</p>
+      </div>
+      <!-- 可愛點點進度條 -->
+      <div class="w-full h-3 bg-milktea rounded-full overflow-hidden border border-choco/20 p-0.5">
+        <div class="loader-bar-fill h-full bg-strawberry rounded-full"></div>
+      </div>
+      <p class="font-en text-[11px] font-bold text-strawberry tracking-widest">LOADING ♥ 100%</p>
+    </div>
+  </div>
+
+  <!-- 頂部可愛點點緞帶歡迎條 -->
+  <div class="polka-ribbon text-choco text-xs sm:text-sm font-bold text-center py-2 px-4 border-b-2 border-dashed border-choco/30">
+    ✿ 今日も甘い時間を ♥ 每日現烤手作草莓蛋糕與常溫餅乾 · 歡迎線上預約取貨 ✿
+  </div>
+
+  <!-- =========================================================
+       頂部固定導覽列 (Sticky Header — 所有選單清楚展開在最上方不收合)
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-sm border-b-2 border-dashed border-choco/30">
+    <nav class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- 品牌 Logo -->
+      <a href="#home" class="flex items-center gap-2 group shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-strawberry text-white flex items-center justify-center cute-shadow-pink group-hover:rotate-12 transition-transform shrink-0">
+          <i class="fa-solid fa-cake-candles text-sm sm:text-base"></i>
+        </div>
+        <div class="leading-tight whitespace-nowrap">
+          <span class="font-en font-bold text-base sm:text-lg text-choco block">
+            Sweet Hour <span class="text-strawberry">✿</span>
+          </span>
+          <span class="text-[10px] sm:text-[11px] text-chocoLight font-bold block">甜點時光手作小屋</span>
+        </div>
+      </a>
+
+      <!-- 可愛購物車按鈕 (手機版置右，桌面版排在選單最右側) -->
+      <button id="cart-btn" type="button" onclick="openCart()" aria-label="開啟甜點購物車" class="md:order-3 relative bg-strawberry hover:bg-[#d64960] text-white px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full cute-shadow-pink transition-transform active:translate-y-1 flex items-center gap-1.5 font-bold text-xs sm:text-sm whitespace-nowrap shrink-0">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <span>甜點籃</span>
+        <span id="cart-badge" class="bg-white text-strawberry font-en font-bold text-xs min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center">
+          0
+        </span>
+      </button>
+
+      <!-- 完整展開的頂部導覽選單 (不收起來，所有尺寸都清楚可見) -->
+      <ul class="md:order-2 w-full md:w-auto flex items-center justify-center gap-1 sm:gap-2 pt-2 md:pt-0 border-t md:border-t-0 border-dashed border-choco/20 font-bold text-xs sm:text-sm text-choco whitespace-nowrap">
+        <li>
+          <a href="#news" class="hover:text-strawberry transition-colors px-2.5 sm:px-3 py-1 rounded-full hover:bg-strawberryLight/50 block">
+            📌 最新消息
+          </a>
+        </li>
+        <li>
+          <a href="#menu" class="hover:text-strawberry transition-colors px-2.5 sm:px-3 py-1 rounded-full hover:bg-strawberryLight/50 block">
+            🍰 甜點菜單
+          </a>
+        </li>
+        <li>
+          <button type="button" onclick="openAboutModal()" class="hover:text-strawberry transition-colors px-2.5 sm:px-3 py-1 rounded-full hover:bg-strawberryLight/50 block">
+            ✿ 關於我們
+          </button>
+        </li>
+        <li>
+          <a href="#contact" class="hover:text-strawberry transition-colors px-2.5 sm:px-3 py-1 rounded-full hover:bg-strawberryLight/50 block">
+            ♥ 預約取貨
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 space-y-16 sm:space-y-24 py-8 sm:py-12">
+
+    <!-- =========================================================
+         1. 首頁主視覺 (Hero Banner) — 純粹展示招牌甜點的輪播圖 (Slider)
+         ========================================================= -->
+    <section id="home" class="polka-milktea rounded-[28px] p-5 sm:p-8 border-2 border-dashed border-choco/40 cute-shadow">
+      <div class="bg-white rounded-[22px] p-4 sm:p-6 border border-choco/15">
+        
+        <!-- 輪播容器 -->
+        <div id="hero-slider" class="relative h-[430px] sm:h-[460px] rounded-2xl overflow-hidden bg-milktea">
+          
+          <!-- Slide 1: 草莓鮮奶油蛋糕 -->
+          <div class="hero-slide active absolute inset-0 grid grid-cols-1 md:grid-cols-12">
+            <div class="md:col-span-7 h-56 md:h-full relative overflow-hidden">
+              <img 
+                src="images/cake2.jpg" 
+                onerror="this.src='https://placehold.co/800x600/FFDCE2/6E4E3D?text=Strawberry+Shortcake'"
+                alt="日系草莓鮮奶油蛋糕" 
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 bg-white/95 text-strawberry font-bold text-xs px-3.5 py-1 rounded-full border border-strawberry/30 shadow-xs">
+                ♥ 冬季人氣 No.1
+              </span>
+            </div>
+            <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-center bg-cream text-center md:text-left space-y-3">
+              <p class="font-hand text-xs sm:text-sm text-strawberry font-medium">
+                今日も甘い時間を ♥ 每天都要來點甜甜的時光
+              </p>
+              <h1 class="text-2xl sm:text-3xl font-bold text-choco leading-snug">
+                軟綿綿的手作草莓蛋糕，<br/>治癒你的午後小確幸
+              </h1>
+              <p class="text-xs sm:text-sm text-chocoLight leading-relaxed">
+                使用北海道十勝生乳與新鮮大湖草莓，每一口都是像繪本一樣溫暖純粹的幸福滋味。
+              </p>
+              <div class="pt-2 flex justify-center md:justify-start">
+                <a href="#menu" class="bg-strawberry hover:bg-[#d64960] text-white text-sm font-bold px-6 py-2.5 rounded-full cute-shadow-pink transition-transform hover:-translate-y-0.5">
+                  逛逛甜點菜單 ✦
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2: 焦糖布丁與法式塔 -->
+          <div class="hero-slide absolute inset-0 grid grid-cols-1 md:grid-cols-12">
+            <div class="md:col-span-7 h-56 md:h-full relative overflow-hidden">
+              <img 
+                src="images/cake4.jpg" 
+                onerror="this.src='https://placehold.co/800x600/FDF3E7/6E4E3D?text=Caramel+Pudding+%26+Tart'"
+                alt="焦糖布丁與法式檸檬塔" 
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 bg-butter text-choco font-bold text-xs px-3.5 py-1 rounded-full border border-choco/20 shadow-xs">
+                ✦ 昭和喫茶風推薦
+              </span>
+            </div>
+            <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-center bg-cream text-center md:text-left space-y-3">
+              <p class="font-hand text-xs sm:text-sm text-strawberry font-medium">
+                ぷるぷるプリン ♪ 滑嫩焦糖與酸甜果塔
+              </p>
+              <h2 class="text-2xl sm:text-3xl font-bold text-choco leading-snug">
+                微苦焦糖香與酥脆塔皮，<br/>午茶時光的經典搭配
+              </h2>
+              <p class="text-xs sm:text-sm text-chocoLight leading-relaxed">
+                慢火熬煮琥珀色焦糖液，搭配現榨綠檸檬凝乳塔，簡單卻令人回味無窮的日系小點。
+              </p>
+              <div class="pt-2 flex justify-center md:justify-start">
+                <a href="#menu" class="bg-strawberry hover:bg-[#d64960] text-white text-sm font-bold px-6 py-2.5 rounded-full cute-shadow-pink transition-transform hover:-translate-y-0.5">
+                  查看布丁塔類 ✦
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: 愛心手工餅乾 -->
+          <div class="hero-slide absolute inset-0 grid grid-cols-1 md:grid-cols-12">
+            <div class="md:col-span-7 h-56 md:h-full relative overflow-hidden">
+              <img 
+                src="images/cookie2.jpg" 
+                onerror="this.src='https://placehold.co/800x600/FFDCE2/6E4E3D?text=Heart+Handmade+Cookies'"
+                alt="日系手工餅乾" 
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 bg-white/95 text-strawberry font-bold text-xs px-3.5 py-1 rounded-full border border-strawberry/30 shadow-xs">
+                ✿ 手工烘焙小點
+              </span>
+            </div>
+            <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-center bg-cream text-center md:text-left space-y-3">
+              <p class="font-hand text-xs sm:text-sm text-strawberry font-medium">
+                サクサククッキー ♥ 手工捏製的溫暖心意
+              </p>
+              <h2 class="text-2xl sm:text-3xl font-bold text-choco leading-snug">
+                滿滿奶油香氣的手工餅乾，<br/>裝進可愛的點點小鐵盒
+              </h2>
+              <p class="text-xs sm:text-sm text-chocoLight leading-relaxed">
+                減糖酥脆不油膩的愛心果醬餅乾與奶油曲奇，無論自己享用或送給重要的人都超適合！
+              </p>
+              <div class="pt-2 flex justify-center md:justify-start">
+                <a href="#menu" class="bg-strawberry hover:bg-[#d64960] text-white text-sm font-bold px-6 py-2.5 rounded-full cute-shadow-pink transition-transform hover:-translate-y-0.5">
+                  挑選餅乾禮盒 ✦
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 左右可愛圓形切換按鈕 -->
+          <button id="prev-btn" aria-label="上一張" class="absolute left-3 top-28 md:top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-strawberry hover:text-white text-choco border border-choco/20 flex items-center justify-center shadow transition-colors z-10">
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+          </button>
+          <button id="next-btn" aria-label="下一張" class="absolute right-3 top-28 md:top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-strawberry hover:text-white text-choco border border-choco/20 flex items-center justify-center shadow transition-colors z-10">
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+        </div>
+
+        <!-- 底部輪播圓點指示器 -->
+        <div class="flex justify-center items-center gap-2.5 pt-4">
+          <button class="slider-dot w-6 h-2.5 rounded-full bg-strawberry transition-all" data-slide="0" aria-label="第1張"></button>
+          <button class="slider-dot w-2.5 h-2.5 rounded-full bg-choco/25 hover:bg-strawberry/60 transition-all" data-slide="1" aria-label="第2張"></button>
+          <button class="slider-dot w-2.5 h-2.5 rounded-full bg-choco/25 hover:bg-strawberry/60 transition-all" data-slide="2" aria-label="第3張"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. 最新消息 (News) — 移至主頁最上方，日系手帳便利貼條列公告
+         ========================================================= -->
+    <section id="news" class="polka-milktea rounded-[28px] p-6 sm:p-9 border-2 border-dashed border-choco/40 cute-shadow space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 max-w-3xl mx-auto">
+        <div>
+          <span class="inline-block bg-white text-strawberry font-en font-bold text-xs px-3.5 py-0.5 rounded-full border border-strawberry/30 mb-1">
+            📌 Notice & Diary
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-choco">甜點小屋最新消息</h2>
+        </div>
+        <button type="button" onclick="openPromoModal()" class="bg-white hover:bg-strawberry hover:text-white text-strawberry text-xs font-bold px-4 py-2 rounded-full border border-strawberry/35 transition-colors shadow-xs">
+          🎁 查看本月活動海報
+        </button>
+      </div>
+
+      <div class="space-y-3.5 max-w-3xl mx-auto">
+        <!-- 便利貼 1 -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-dashed border-choco/30 hover:border-strawberry/60 transition-colors cursor-pointer" onclick="toggleMemo('memo-1')">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="bg-strawberry text-white text-[11px] font-bold px-3 py-0.5 rounded-full">冬季限定</span>
+              <time class="font-en text-xs text-chocoLight font-bold">2026.12.05</time>
+            </div>
+            <span class="text-xs text-strawberry font-bold">點我展開詳情 ▾</span>
+          </div>
+          <h3 class="font-bold text-sm sm:text-base text-choco mt-2">
+            ♥ 草莓季開跑啦！大湖新鮮草莓鮮奶油蛋糕每日限量出爐
+          </h3>
+          <div id="memo-1" class="hidden mt-3 pt-3 border-t border-dashed border-choco/25 text-xs sm:text-sm text-chocoLight bg-cream p-3.5 rounded-xl space-y-1">
+            <p>✿ <strong>供應時間：</strong>即日起至 2027 年 2 月底，每日下午 13:00 準時上架。</p>
+            <p>✿ <strong>貼心提醒：</strong>因為新鮮草莓數量有限，建議提前 2 天在下方表單預約留貨喔！</p>
+          </div>
+        </div>
+
+        <!-- 便利貼 2 -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-dashed border-choco/30 hover:border-strawberry/60 transition-colors cursor-pointer" onclick="toggleMemo('memo-2')">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="bg-butter text-choco text-[11px] font-bold px-3 py-0.5 rounded-full border border-choco/20">禮盒優惠</span>
+              <time class="font-en text-xs text-chocoLight font-bold">2026.11.25</time>
+            </div>
+            <span class="text-xs text-strawberry font-bold">點我展開詳情 ▾</span>
+          </div>
+          <h3 class="font-bold text-sm sm:text-base text-choco mt-2">
+            ✦ 可愛小熊鐵盒手工餅乾新包裝登場（20入裝），預訂兩盒以上享 9 折！
+          </h3>
+          <div id="memo-2" class="hidden mt-3 pt-3 border-t border-dashed border-choco/25 text-xs sm:text-sm text-chocoLight bg-cream p-3.5 rounded-xl space-y-1">
+            <p>✿ <strong>禮盒內容：</strong>內含可愛小熊奶油曲奇、可可小熊餅乾與抹茶小熊酥餅，滿滿一盒超療癒！</p>
+            <p>✿ <strong>附贈小禮：</strong>每盒皆附贈平成風小熊插畫貼紙一張與奶茶色手提紙袋。</p>
+          </div>
+        </div>
+
+        <!-- 便利貼 3 -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-dashed border-choco/30 hover:border-strawberry/60 transition-colors cursor-pointer" onclick="toggleMemo('memo-3')">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="bg-milktea text-choco text-[11px] font-bold px-3 py-0.5 rounded-full border border-choco/25">營業公告</span>
+              <time class="font-en text-xs text-chocoLight font-bold">2026.11.15</time>
+            </div>
+            <span class="text-xs text-strawberry font-bold">點我展開詳情 ▾</span>
+          </div>
+          <h3 class="font-bold text-sm sm:text-base text-choco mt-2">
+            ♪ 12 月份門市公休日與年末聖誕蛋糕預訂時間表
+          </h3>
+          <div id="memo-3" class="hidden mt-3 pt-3 border-t border-dashed border-choco/25 text-xs sm:text-sm text-chocoLight bg-cream p-3.5 rounded-xl space-y-1">
+            <p>✿ <strong>固定公休：</strong>每週一、週二為工作室備料日不對外開放。</p>
+            <p>✿ <strong>聖誕節特別營業：</strong>12/24（四）與 12/25（五）正常營業至晚間 20:30 喔！</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. 甜點菜單 (Menu) — 可愛膠囊篩選 + 拍立得虛線小卡
+         ========================================================= -->
+    <section id="menu" class="space-y-8">
+      <div class="text-center space-y-1.5">
+        <span class="inline-block bg-strawberryLight/70 text-strawberry font-en font-bold text-xs px-4 py-1 rounded-full">
+          🍰 Sweet Menu 🍰
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-choco">本日手作甜點菜單</h2>
+        <p class="text-xs sm:text-sm text-chocoLight">點選下方可愛膠囊切換分類，點擊卡片可以看詳細介紹或直接加入預約喔！</p>
+      </div>
+
+      <!-- 可愛膠囊分類按鈕 -->
+      <div id="category-tabs" class="flex flex-wrap justify-center gap-2.5 sm:gap-3">
+        <button data-cat="all" class="cat-btn active bg-strawberry text-white font-bold text-xs sm:text-sm px-5 py-2 rounded-full cute-shadow-pink transition-all">
+          ✿ 全部 All
+        </button>
+        <button data-cat="cake" class="cat-btn bg-white hover:bg-milktea text-choco font-bold text-xs sm:text-sm px-5 py-2 rounded-full border-2 border-dashed border-choco/35 transition-all">
+          🍰 草莓蛋糕 Cake
+        </button>
+        <button data-cat="cookie" class="cat-btn bg-white hover:bg-milktea text-choco font-bold text-xs sm:text-sm px-5 py-2 rounded-full border-2 border-dashed border-choco/35 transition-all">
+          🍪 手工餅乾 Cookie
+        </button>
+        <button data-cat="tart" class="cat-btn bg-white hover:bg-milktea text-choco font-bold text-xs sm:text-sm px-5 py-2 rounded-full border-2 border-dashed border-choco/35 transition-all">
+          🍮 布丁塔類 Tart
+        </button>
+      </div>
+
+      <!-- 甜點卡片網格 (由 JS 動態產生) -->
+      <div id="menu-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        <!-- JS 自動填入卡片 -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. 預約取貨單（內嵌小小 Q&A 按鈕方塊） + 下方獨立門市資訊
+         ========================================================= -->
+    <section id="contact" class="space-y-8">
+      <!-- 上半部：完整寬度的可愛線上預約取貨單 -->
+      <div class="max-w-3xl mx-auto bg-white rounded-[24px] p-6 sm:p-8 border-2 border-dashed border-choco/35 cute-shadow relative">
+        
+        <!-- 表單標題列 + 右上角小小 Q&A 方塊按鈕 -->
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+          <div>
+            <span class="inline-block bg-strawberryLight/70 text-strawberry font-en font-bold text-xs px-3.5 py-1 rounded-full mb-1.5">
+              ✦ Pre-order Form
+            </span>
+            <h3 class="text-xl sm:text-2xl font-bold text-choco">線上預約甜點取貨單</h3>
+            <p class="text-xs sm:text-sm text-chocoLight mt-1">填好表單送出後，我們會為你保留當日新鮮出爐的甜點喔 ♪</p>
+          </div>
+
+          <!-- 小小的 Q&A 方塊按鈕（按下去才展開問題） -->
+          <button type="button" onclick="toggleInlineFaq()" class="bg-butter hover:bg-strawberryLight text-choco px-3.5 py-2 rounded-2xl border-2 border-dashed border-choco/40 shadow-xs transition-transform active:scale-95 flex items-center gap-1.5 text-xs font-bold shrink-0">
+            <span class="w-5 h-5 rounded-full bg-strawberry text-white font-en flex items-center justify-center text-[11px]">?</span>
+            <span>常見問題</span>
+            <i id="inline-faq-icon" class="fa-solid fa-chevron-down text-[10px] text-strawberry transition-transform"></i>
+          </button>
+        </div>
+
+        <!-- 按下小方塊後展開的精巧 Q&A 小氣泡框 -->
+        <div id="inline-faq-panel" class="hidden mb-5 bg-cream rounded-2xl p-4 border-2 border-dashed border-strawberry/45 space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold text-strawberry pb-1 border-b border-dashed border-choco/20">
+            <span>♥ 預約小幫手 Q&A（點擊問題看解答）</span>
+            <button type="button" onclick="toggleInlineFaq()" class="text-chocoLight hover:text-strawberry">收起 ✕</button>
+          </div>
+
+          <!-- Q1 -->
+          <div class="faq-box rounded-xl border border-dashed border-choco/25 bg-white overflow-hidden">
+            <button type="button" class="faq-btn w-full px-3 py-2 text-left text-xs font-bold text-choco flex justify-between items-center gap-1.5">
+              <span>Q1. 需提前幾天預約？</span>
+              <i class="faq-arrow fa-solid fa-chevron-down text-strawberry text-[10px] transition-transform shrink-0"></i>
+            </button>
+            <div class="faq-content px-3 text-[11px] text-chocoLight leading-relaxed">
+              <p class="pb-2">切片蛋糕與布丁建議提前 <strong>2 天</strong>預約；整模蛋糕請提前 <strong>4 天</strong>預訂喔！</p>
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="faq-box rounded-xl border border-dashed border-choco/25 bg-white overflow-hidden">
+            <button type="button" class="faq-btn w-full px-3 py-2 text-left text-xs font-bold text-choco flex justify-between items-center gap-1.5">
+              <span>Q2. 甜點怎麼保存？</span>
+              <i class="faq-arrow fa-solid fa-chevron-down text-strawberry text-[10px] transition-transform shrink-0"></i>
+            </button>
+            <div class="faq-content px-3 text-[11px] text-chocoLight leading-relaxed">
+              <p class="pb-2">蛋糕與布丁需<strong>冷藏 2 日內</strong>吃完；常溫手工餅乾密封可放 <strong>14 天</strong>。</p>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="faq-box rounded-xl border border-dashed border-choco/25 bg-white overflow-hidden">
+            <button type="button" class="faq-btn w-full px-3 py-2 text-left text-xs font-bold text-choco flex justify-between items-center gap-1.5">
+              <span>Q3. 有附蠟燭與小卡嗎？</span>
+              <i class="faq-arrow fa-solid fa-chevron-down text-strawberry text-[10px] transition-transform shrink-0"></i>
+            </button>
+            <div class="faq-content px-3 text-[11px] text-chocoLight leading-relaxed">
+              <p class="pb-2">有的！在下方備註欄留言，即免費附上愛心蠟燭與手繪風小卡片 ♥</p>
+            </div>
+          </div>
+        </div>
+
+        <form id="order-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="user-name" class="block text-xs sm:text-sm font-bold text-choco mb-1">預約人姓名 <span class="text-strawberry">*</span></label>
+              <input id="user-name" type="text" required placeholder="請輸入你的名字或暱稱" class="w-full px-4 py-2.5 rounded-2xl bg-cream border-2 border-dashed border-choco/30 focus:outline-none focus:border-strawberry text-sm" />
+            </div>
+            <div>
+              <label for="user-phone" class="block text-xs sm:text-sm font-bold text-choco mb-1">聯絡電話 <span class="text-strawberry">*</span></label>
+              <input id="user-phone" type="tel" required placeholder="0912-345-678" class="w-full px-4 py-2.5 rounded-2xl bg-cream border-2 border-dashed border-choco/30 focus:outline-none focus:border-strawberry text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="order-date" class="block text-xs sm:text-sm font-bold text-choco mb-1">預計取貨日期 <span class="text-strawberry">*</span></label>
+              <input id="order-date" type="date" required class="w-full px-4 py-2.5 rounded-2xl bg-cream border-2 border-dashed border-choco/30 focus:outline-none focus:border-strawberry text-sm" />
+            </div>
+            <div>
+              <label for="order-time" class="block text-xs sm:text-sm font-bold text-choco mb-1">取貨時段 <span class="text-strawberry">*</span></label>
+              <select id="order-time" class="w-full px-4 py-2.5 rounded-2xl bg-cream border-2 border-dashed border-choco/30 focus:outline-none focus:border-strawberry text-sm">
+                <option value="13:00 – 15:00">13:00 – 15:00（下午茶出爐）</option>
+                <option value="15:00 – 17:30">15:00 – 17:30（悠閒午後）</option>
+                <option value="17:30 – 19:30">17:30 – 19:30（下班下課取貨）</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs sm:text-sm font-bold text-choco mb-1.5">已選購的甜點清單 <span class="text-strawberry">*</span></label>
+            <div id="checkout-summary" class="bg-milktea/75 rounded-2xl p-4 border-2 border-dashed border-choco/30 space-y-2.5">
+              <!-- 由 JS 動態同步購物車品項 -->
+              <div class="text-center py-3 space-y-2">
+                <p class="text-xs sm:text-sm text-chocoLight">目前甜點籃還是空的喔～快去上面菜單挑選喜歡的甜點吧 🍰</p>
+                <a href="#menu" class="inline-block bg-white hover:bg-strawberry hover:text-white text-choco text-xs font-bold px-4 py-1.5 rounded-full border border-choco/25 transition-colors">
+                  ✿ 前往甜點菜單挑選
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="order-memo" class="block text-xs sm:text-sm font-bold text-choco mb-1">可愛小備註（選填）</label>
+            <textarea id="order-memo" rows="2" placeholder="例如：需要生日蠟燭與小卡片、餐具幾份 ♥" class="w-full px-4 py-2.5 rounded-2xl bg-cream border-2 border-dashed border-choco/30 focus:outline-none focus:border-strawberry text-sm"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-strawberry hover:bg-[#d64960] text-white font-bold py-3.5 rounded-full cute-shadow-pink transition-transform active:translate-y-1 text-base">
+            ♥ 送出甜點預約單 ♥
+          </button>
+        </form>
+      </div>
+
+      <!-- 下半部：門市資訊獨立橫向卡片（放在預約單的下面） -->
+      <div class="max-w-3xl mx-auto polka-milktea rounded-[24px] p-5 sm:p-7 border-2 border-dashed border-choco/40 cute-shadow">
+        <div class="bg-white rounded-[18px] p-5 sm:p-6 border border-choco/15 space-y-4">
+          <div class="space-y-1">
+            <span class="inline-block bg-strawberryLight/70 text-strawberry font-en font-bold text-[11px] px-3 py-0.5 rounded-full">
+              ✿ Store Info
+            </span>
+            <h3 class="text-lg sm:text-xl font-bold text-choco">甜點小屋門市與取貨地點</h3>
+            <p class="text-xs text-chocoLight">歡迎來小屋散步取貨，店門口設有可愛的粉紅點點遮雨棚 ♪</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-choco">
+            <div class="bg-cream px-4 py-3 rounded-2xl border border-dashed border-choco/25 flex items-start gap-2.5">
+              <i class="fa-solid fa-location-dot text-strawberry mt-1"></i>
+              <div>
+                <p class="font-bold text-xs text-chocoLight">門市地址</p>
+                <p class="font-bold">高雄市鳳山區一隻路 17 號 1 樓</p>
+              </div>
+            </div>
+            <div class="bg-cream px-4 py-3 rounded-2xl border border-dashed border-choco/25 flex items-start gap-2.5">
+              <i class="fa-regular fa-clock text-strawberry mt-1"></i>
+              <div>
+                <p class="font-bold text-xs text-chocoLight">營業時間</p>
+                <p class="font-bold">週三至週日 13:00–19:30</p>
+              </div>
+            </div>
+            <div class="bg-cream px-4 py-3 rounded-2xl border border-dashed border-choco/25 flex items-start gap-2.5">
+              <i class="fa-solid fa-phone text-strawberry mt-1"></i>
+              <div>
+                <p class="font-bold text-xs text-chocoLight">聯絡專線</p>
+                <p class="font-en font-bold">(07) 777-8899</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       可愛點點頁尾 (Footer)
+       ========================================================= -->
+  <footer class="polka-ribbon border-t-2 border-dashed border-choco/35 mt-16 py-8 px-4 text-center space-y-1.5">
+    <p class="font-en font-bold text-lg text-choco">
+      Sweet Hour <span class="text-strawberry">✿</span> 甜點時光
+    </p>
+    <p class="text-xs text-choco font-bold">
+      正修科技大學 數位三乙 41332214 吳茜雯 — 網頁設計期末專題
+    </p>
+    <p class="text-[11px] text-chocoLight">
+      &copy; 2026 Sweet Hour Patisserie · Made with ♥ & Polka Dots
+    </p>
+  </footer>
+
+  <!-- =========================================================
+       彈窗 1：甜點詳細介紹小視窗 (Detail Modal)
+       ========================================================= -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/45 backdrop-blur-xs">
+    <div class="bg-cream rounded-[26px] max-w-md w-full p-5 border-2 border-dashed border-choco/50 cute-shadow space-y-4">
+      <div class="relative h-52 rounded-2xl overflow-hidden border border-choco/20">
+        <img id="m-img" src="" alt="甜點圖片" class="w-full h-full object-cover" />
+        <button id="m-close" aria-label="關閉" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-choco font-bold shadow flex items-center justify-center">
+          ✕
+        </button>
+        <span id="m-tag" class="absolute bottom-3 left-3 bg-strawberry text-white text-xs font-bold px-3 py-1 rounded-full"></span>
+      </div>
+      <div class="space-y-2">
+        <div class="flex justify-between items-center">
+          <h3 id="m-title" class="text-xl font-bold text-choco"></h3>
+          <span id="m-price" class="font-en font-bold text-xl text-strawberry"></span>
+        </div>
+        <p id="m-desc" class="text-xs sm:text-sm text-chocoLight leading-relaxed"></p>
+        <div class="bg-milktea p-3.5 rounded-2xl border border-dashed border-choco/30 text-xs">
+          <p><strong>♥ 貼心小提醒：</strong><span id="m-tip"></span></p>
+        </div>
+      </div>
+      <div class="flex gap-2.5 pt-1">
+        <button id="m-add-btn" class="flex-1 bg-strawberry hover:bg-[#d64960] text-white font-bold py-2.5 rounded-full cute-shadow-pink text-sm">
+          ♥ 加入甜點籃
+        </button>
+        <button id="m-cancel-btn" class="px-4 py-2.5 rounded-full bg-white border border-choco/30 text-choco text-sm font-bold">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       彈窗 2：預約成功可愛確認小視窗 (取代原生 alert + 甜點雨觸發)
+       ========================================================= -->
+  <div id="ok-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/45 backdrop-blur-xs">
+    <div class="bg-cream rounded-[26px] max-w-sm w-full p-6 border-2 border-dashed border-strawberry cute-shadow text-center space-y-3">
+      <div class="w-14 h-14 rounded-full polka-ribbon mx-auto flex items-center justify-center text-strawberry text-2xl border border-strawberry/40">
+        🍰
+      </div>
+      <h3 class="text-xl font-bold text-choco">預約成功送出囉！</h3>
+      <div id="ok-info" class="bg-white p-3.5 rounded-2xl border border-dashed border-choco/30 text-left text-xs text-choco space-y-1.5 max-h-60 overflow-y-auto"></div>
+      <p class="text-xs text-chocoLight">我們會準時為你準備新鮮甜點，期待在小屋見到你 ✿</p>
+      <div class="flex flex-col gap-2 pt-1">
+        <button type="button" onclick="triggerDessertRain()" class="w-full bg-butter hover:bg-milktea text-choco font-bold py-2 rounded-full border border-dashed border-choco/40 text-xs transition-colors">
+          🍓 再撒一次滿滿甜點雨 🧁
+        </button>
+        <button id="ok-close" class="w-full bg-strawberry text-white font-bold py-2.5 rounded-full cute-shadow-pink text-sm">
+          太好了，我知道了！
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       彈窗 3：可愛甜點購物車側邊抽屜 (Cart Drawer)
+       ========================================================= -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/40 backdrop-blur-xs">
+    <div class="bg-cream w-full max-w-md h-full flex flex-col border-l-2 border-dashed border-choco/45 shadow-2xl">
+      <!-- 購物車標題列 -->
+      <div class="polka-ribbon px-5 py-4 border-b-2 border-dashed border-choco/35 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🧺</span>
+          <h3 class="font-bold text-lg text-choco">我的甜點購物籃</h3>
+        </div>
+        <button type="button" onclick="closeCart()" aria-label="關閉購物車" class="w-8 h-8 rounded-full bg-white text-choco font-bold border border-choco/25 flex items-center justify-center hover:bg-strawberry hover:text-white transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <!-- 購物車商品清單 -->
+      <div id="cart-list" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- 由 JS 動態填入 -->
+      </div>
+
+      <!-- 購物車底部結帳區 -->
+      <div class="bg-white p-5 border-t-2 border-dashed border-choco/35 space-y-3">
+        <div class="flex items-center justify-between text-sm font-bold text-choco">
+          <span>共 <span id="cart-total-qty" class="text-strawberry font-en">0</span> 件甜點</span>
+          <span class="text-base">合計：<span id="cart-total-price" class="font-en text-xl text-strawberry">NT$ 0</span></span>
+        </div>
+        <button type="button" onclick="goCheckout()" class="w-full bg-strawberry hover:bg-[#d64960] text-white font-bold py-3 rounded-full cute-shadow-pink transition-transform active:translate-y-1 text-sm sm:text-base">
+          ♥ 選好了，前往預約結帳 ♥
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 加入購物車提示小氣泡 (Toast) -->
+  <div id="cart-toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-choco text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+    <span>🍰</span>
+    <span id="cart-toast-text">已加入甜點籃！</span>
+  </div>
+
+  <!-- 滿滿甜點 Emoji 雨專屬容器 -->
+  <div id="emoji-rain-layer" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       彈窗 4：一進網頁跳出的「最新活動宣傳彈窗」(Promo Popup Modal)
+       ========================================================= -->
+  <div id="promo-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-cream rounded-[28px] max-w-md w-full overflow-hidden border-2 border-dashed border-strawberry cute-shadow relative animate-[cartPop_0.4s_ease]">
+      <!-- 關閉按鈕 -->
+      <button type="button" onclick="closePromoModal()" aria-label="關閉最新活動視窗" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/95 hover:bg-strawberry hover:text-white text-choco font-bold shadow flex items-center justify-center transition-colors">
+        ✕
+      </button>
+
+      <!-- 宣傳視覺橫幅 -->
+      <div class="relative h-48 overflow-hidden bg-milktea">
+        <img 
+          src="images/cake1.jpg" 
+          onerror="this.src='https://placehold.co/800x450/FFDCE2/6E4E3D?text=Strawberry+Festival'"
+          alt="冬季草莓季限定宣傳" 
+          class="w-full h-full object-cover"
+        />
+        <span class="absolute top-3 left-3 bg-strawberry text-white text-xs font-bold px-3.5 py-1 rounded-full shadow">
+          🎀 NEW! 本月最新活動通知
+        </span>
+      </div>
+
+      <!-- 宣傳文案內容 -->
+      <div class="p-6 text-center space-y-3">
+        <p class="font-hand text-xs text-strawberry font-bold">
+          ✿ Sweet Hour 冬季限定企劃 ✿
+        </p>
+        <h3 class="text-xl sm:text-2xl font-bold text-choco leading-snug">
+          草莓季甜蜜開跑啦！<br/>點點鐵盒餅乾兩盒享 9 折 ♥
+        </h3>
+        <p class="text-xs sm:text-sm text-chocoLight leading-relaxed">
+          每日 13:00 新鮮草莓鮮奶油蛋糕限量出爐！線上預約任選兩盒手工餅乾禮盒，再加贈平成風插畫貼紙一張 ♪
+        </p>
+        <div class="pt-2 flex gap-2.5">
+          <button type="button" onclick="closePromoModal(); document.getElementById('menu').scrollIntoView({behavior:'smooth'})" class="flex-1 bg-strawberry hover:bg-[#d64960] text-white font-bold py-2.5 rounded-full cute-shadow-pink text-sm transition-transform active:translate-y-0.5">
+            🍰 立即挑選草莓甜點
+          </button>
+          <button type="button" onclick="closePromoModal()" class="px-4 py-2.5 rounded-full bg-white border border-choco/30 text-choco text-xs font-bold hover:bg-milktea">
+            稍後再看
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       彈窗 5：「關於我們」獨立小頁面視窗 (點擊上方選單才開啟)
+       ========================================================= -->
+  <div id="about-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-cream rounded-[28px] max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border-2 border-dashed border-choco/45 cute-shadow space-y-5 relative">
+      <!-- 頂部標題與關閉按鈕 -->
+      <div class="flex items-center justify-between border-b-2 border-dashed border-choco/25 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="bg-strawberryLight text-strawberry font-en font-bold text-xs px-3 py-1 rounded-full">✿ About Us</span>
+          <h3 class="text-lg sm:text-xl font-bold text-choco">關於 Sweet Hour 甜點小屋</h3>
+        </div>
+        <button type="button" onclick="closeAboutModal()" aria-label="關閉關於我們視窗" class="w-8 h-8 rounded-full bg-white hover:bg-strawberry hover:text-white text-choco font-bold border border-choco/25 flex items-center justify-center transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <!-- 獨立小頁面內容：拍立得相框 + 品牌小故事 -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+        <div class="sm:col-span-5">
+          <div class="bg-milktea p-3 pb-5 rounded-2xl border border-choco/20 rotate-[-2deg] shadow-xs">
+            <img 
+              src="images/house.jpg" 
+              onerror="this.src='https://placehold.co/600x500/FDF3E7/6E4E3D?text=Sweet+Baking+Time'"
+              alt="手作烘焙日常" 
+              class="w-full h-48 object-cover rounded-xl"
+            />
+            <p class="font-hand text-center text-xs text-chocoLight mt-2.5">
+              ♪ 每天早上現烤出爐的幸福香氣 ♥
+            </p>
+          </div>
+        </div>
+
+        <div class="sm:col-span-7 space-y-3">
+          <h4 class="text-lg sm:text-xl font-bold text-choco leading-snug">
+            像翻開日系雜貨繪本一樣，<br/>簡單、純粹又讓人微笑的味道
+          </h4>
+          <p class="text-xs sm:text-sm text-chocoLight leading-relaxed">
+            「Sweet Hour 甜點時光」是一間專注於手作草莓蛋糕、日系焦糖布丁與常溫小餅乾的甜點工作室。我們希望在忙碌的課業或工作之餘，能為你留下一段被可愛甜點療癒的快樂時光！
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="bg-milktea text-choco text-xs font-bold px-3 py-1 rounded-full border border-choco/20">♥ 100% 純手工製作</span>
+            <span class="bg-milktea text-choco text-xs font-bold px-3 py-1 rounded-full border border-choco/20">✦ 貼心減糖 25% 配方</span>
+            <span class="bg-milktea text-choco text-xs font-bold px-3 py-1 rounded-full border border-choco/20">✿ 當日新鮮現做</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 text-center">
+        <button type="button" onclick="closeAboutModal(); document.getElementById('menu').scrollIntoView({behavior:'smooth'})" class="bg-strawberry hover:bg-[#d64960] text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-full cute-shadow-pink">
+          🍰 認識完了，去看看美味甜點菜單 ✦
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       原生基礎 JavaScript (結構清晰、方便寫進企劃書技術盤點)
+       ========================================================= -->
+  <script>
+    // 1. 甜點菜單資料陣列 (共 6 款日系平成風招牌甜點，已移除食材用料欄位)
+    const menuItems = [
+      {
+        id: 1,
+        cat: 'cake',
+        catLabel: '草莓蛋糕',
+        name: '草莓鮮奶油小圓蛋糕',
+        price: 350,
+        badge: '♥ 招牌人氣',
+        img: 'images/cake1.jpg',
+        desc: '鬆軟香草海綿蛋糕抹上清爽鮮奶油，擺滿酸甜新鮮草莓，就像封面插畫一樣可愛！',
+        tip: '建議冷藏保存並於 2 日內食用完畢風味最佳'
+      },
+      {
+        id: 2,
+        cat: 'cake',
+        catLabel: '草莓蛋糕',
+        name: '雙倍草莓生乳戚風切片',
+        price: 250,
+        badge: '✿ 軟綿綿推薦',
+        img: 'images/cake2.jpg',
+        desc: '雲朵般輕盈的戚風蛋糕夾入雙層草莓生乳餡，減糖配方吃起來清爽不甜膩。',
+        tip: '搭配無糖熱紅茶一起享用超幸福！'
+      },
+      {
+        id: 3,
+        cat: 'cookie',
+        catLabel: '手工餅乾',
+        name: '愛心草莓果醬手工餅乾',
+        price: 170,
+        badge: '✦ 手工捏製',
+        img: 'images/cookie1.jpg',
+        desc: '酥鬆奶油餅乾中間填滿酸甜草莓果醬，做成可愛的愛心形狀（一袋 7 入）。',
+        tip: '常溫密封可保存 14 天，適合當下午茶小點'
+      },
+      {
+        id: 4,
+        cat: 'cookie',
+        catLabel: '手工餅乾',
+        name: '小熊綜合手工曲奇鐵盒（20入）',
+        price: 450,
+        badge: '🎁 送禮首選',
+        img: 'images/cookie2.jpg',
+        desc: '超可愛限定小熊鐵盒 20 入裝！內含原味奶香、濃郁可可與宇治抹茶三種口味小熊酥脆曲奇。',
+        tip: '附贈可愛小熊插畫貼紙與奶茶色手提禮袋，常溫密封可保存 14 天'
+      },
+      {
+        id: 5,
+        cat: 'tart',
+        catLabel: '布丁塔類',
+        name: '昭和喫茶焦糖硬布丁',
+        price: 130,
+        badge: '🍮 復古必點',
+        img: 'images/cake4.jpg',
+        desc: '濃郁蛋香與微苦琥珀焦糖完美融合，頂端擠上一朵鮮奶油與紅櫻桃，滿滿昭和感！',
+        tip: '僅限門市內用或自取，冷藏可保存 3 天'
+      },
+      {
+        id: 6,
+        cat: 'tart',
+        catLabel: '布丁塔類',
+        name: '綠檸檬蛋白霜小塔',
+        price: 200,
+        badge: '🍋 酸甜清爽',
+        img: 'images/cake3.jpg',
+        desc: '酥脆塔殼填入酸甜綠檸檬凝乳，搭配炙燒雲朵蛋白霜，酸酸甜甜超開胃。',
+        tip: '冰冰涼涼吃像冰淇淋一樣好吃喔！'
+      }
+    ];
+
+    // 2. 渲染甜點卡片與分類篩選功能
+    const menuContainer = document.getElementById('menu-container');
+    const catButtons = document.querySelectorAll('.cat-btn');
+    let activeDessert = null;
+
+    function renderMenu(category = 'all') {
+      const list = category === 'all'
+        ? menuItems
+        : menuItems.filter(item => item.cat === category);
+
+      menuContainer.innerHTML = list.map(item => `
+        <article class="retro-card bg-white rounded-[22px] p-4 border-2 border-dashed border-choco/35 cute-shadow flex flex-col justify-between cursor-pointer" onclick="openDetail(${item.id})">
+          <div>
+            <!-- 拍立得相片區 -->
+            <div class="relative h-48 rounded-2xl overflow-hidden bg-milktea border border-choco/15 mb-3.5">
+              <img 
+                src="${item.img}" 
+                onerror="this.src='https://placehold.co/600x450/FDF3E7/6E4E3D?text=${encodeURIComponent(item.name)}'"
+                alt="${item.name}" 
+                class="card-photo w-full h-full object-cover"
+              />
+              <span class="absolute top-2.5 left-2.5 bg-white/95 text-strawberry font-bold text-[11px] px-3 py-0.5 rounded-full border border-strawberry/25">
+                ${item.badge}
+              </span>
+            </div>
+            <!-- 文字介紹區 -->
+            <div class="px-1 space-y-1.5">
+              <span class="text-[11px] font-bold text-chocoLight bg-milktea px-2.5 py-0.5 rounded-full">
+                ${item.catLabel}
+              </span>
+              <h3 class="font-bold text-lg text-choco pt-1">${item.name}</h3>
+              <p class="text-xs text-chocoLight leading-relaxed line-clamp-2">
+                ${item.desc}
+              </p>
+            </div>
+          </div>
+
+          <!-- 價格與加入購物車按鈕 -->
+          <div class="mt-4 pt-3 border-t border-dashed border-choco/25 flex items-center justify-between px-1">
+            <span class="font-en font-bold text-lg text-strawberry">NT$ ${item.price}</span>
+            <button type="button" onclick="event.stopPropagation(); addToCart(${item.id})" class="bg-milktea hover:bg-strawberry hover:text-white text-choco text-xs font-bold px-3.5 py-1.5 rounded-full border border-choco/20 transition-colors flex items-center gap-1">
+              <span>+ 加入甜點籃</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 分類標籤切換點擊事件
+    catButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        catButtons.forEach(b => {
+          b.classList.remove('active', 'bg-strawberry', 'text-white', 'cute-shadow-pink');
+          b.classList.add('bg-white', 'text-choco', 'border-2', 'border-dashed', 'border-choco/35');
+        });
+        btn.classList.add('active', 'bg-strawberry', 'text-white', 'cute-shadow-pink');
+        btn.classList.remove('bg-white', 'text-choco', 'border-2', 'border-dashed', 'border-choco/35');
+        renderMenu(btn.dataset.cat);
+      });
+    });
+
+    // 3. 甜點詳情小視窗 (Detail Modal)
+    const detailModal = document.getElementById('detail-modal');
+    function openDetail(id) {
+      const item = menuItems.find(d => d.id === id);
+      if (!item) return;
+      activeDessert = item;
+      document.getElementById('m-img').src = item.img;
+      document.getElementById('m-tag').textContent = `${item.catLabel} · ${item.badge}`;
+      document.getElementById('m-title').textContent = item.name;
+      document.getElementById('m-price').textContent = `NT$ ${item.price}`;
+      document.getElementById('m-desc').textContent = item.desc;
+      document.getElementById('m-tip').textContent = item.tip;
+      detailModal.classList.remove('hidden');
+      detailModal.classList.add('flex');
+    }
+
+    function closeDetail() {
+      detailModal.classList.add('hidden');
+      detailModal.classList.remove('flex');
+    }
+
+    document.getElementById('m-close').addEventListener('click', closeDetail);
+    document.getElementById('m-cancel-btn').addEventListener('click', closeDetail);
+    detailModal.addEventListener('click', e => {
+      if (e.target === detailModal) closeDetail();
+    });
+
+    document.getElementById('m-add-btn').addEventListener('click', () => {
+      if (activeDessert) {
+        addToCart(activeDessert.id);
+        closeDetail();
+      }
+    });
+
+    // =========================================================
+    // 購物車核心邏輯 (新增、增減數量、刪除、同步結帳表單)
+    // =========================================================
+    let cart = []; // 儲存格式: [{ id, name, price, img, qty }]
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartListEl = document.getElementById('cart-list');
+    const cartBadgeEl = document.getElementById('cart-badge');
+    const cartBtnEl = document.getElementById('cart-btn');
+    let toastTimer;
+
+    function showCartToast(msg) {
+      const toast = document.getElementById('cart-toast');
+      document.getElementById('cart-toast-text').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2000);
+    }
+
+    function addToCart(id) {
+      const product = menuItems.find(item => item.id === id);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          img: product.img,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showCartToast(`已將「${product.name}」放進甜點籃 ♥`);
+
+      // 購物車按鈕可愛跳動回饋
+      cartBtnEl.classList.remove('cart-bounce');
+      void cartBtnEl.offsetWidth;
+      cartBtnEl.classList.add('cart-bounce');
+    }
+
+    function changeCartQty(id, delta) {
+      const idx = cart.findIndex(item => item.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeCartItem(id) {
+      cart = cart.filter(item => item.id !== id);
+      updateCartUI();
+    }
+
+    function openCart() {
+      cartDrawer.classList.remove('hidden');
+      cartDrawer.classList.add('flex');
+    }
+
+    function closeCart() {
+      cartDrawer.classList.add('hidden');
+      cartDrawer.classList.remove('flex');
+    }
+
+    cartDrawer.addEventListener('click', (e) => {
+      if (e.target === cartDrawer) closeCart();
+    });
+
+    function goCheckout() {
+      closeCart();
+      document.getElementById('order-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      // 更新導覽列小紅點與購物車底部總計
+      cartBadgeEl.textContent = totalQty;
+      document.getElementById('cart-total-qty').textContent = totalQty;
+      document.getElementById('cart-total-price').textContent = `NT$ ${totalPrice}`;
+
+      // 渲染側邊購物車抽屜內容
+      if (cart.length === 0) {
+        cartListEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+            <div class="text-5xl">🧁</div>
+            <p class="font-bold text-choco">甜點購物籃目前空空的喔！</p>
+            <p class="text-xs text-chocoLight">快去甜點菜單把喜歡的蛋糕和餅乾加進來吧 ✿</p>
+            <button type="button" onclick="closeCart(); document.getElementById('menu').scrollIntoView({behavior:'smooth'})" class="bg-strawberry text-white text-xs font-bold px-5 py-2 rounded-full cute-shadow-pink">
+              去逛逛菜單 ✦
+            </button>
+          </div>
+        `;
+      } else {
+        cartListEl.innerHTML = cart.map(item => `
+          <div class="bg-white rounded-2xl p-3 border-2 border-dashed border-choco/30 flex items-center gap-3">
+            <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover border border-choco/15 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-bold text-sm text-choco truncate">${item.name}</h4>
+              <p class="font-en font-bold text-xs text-strawberry">NT$ ${item.price} / 份</p>
+              <div class="flex items-center gap-2 mt-1.5">
+                <button type="button" onclick="changeCartQty(${item.id}, -1)" class="w-6 h-6 rounded-full bg-milktea hover:bg-strawberry hover:text-white text-choco font-bold text-xs flex items-center justify-center transition-colors">－</button>
+                <span class="font-en font-bold text-xs w-5 text-center">${item.qty}</span>
+                <button type="button" onclick="changeCartQty(${item.id}, 1)" class="w-6 h-6 rounded-full bg-milktea hover:bg-strawberry hover:text-white text-choco font-bold text-xs flex items-center justify-center transition-colors">＋</button>
+              </div>
+            </div>
+            <div class="text-right space-y-1.5">
+              <button type="button" onclick="removeCartItem(${item.id})" aria-label="移除品項" class="text-chocoLight hover:text-strawberry text-xs">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+              <p class="font-en font-bold text-sm text-choco">NT$ ${item.price * item.qty}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 同步更新下方結帳預約表單內的「已選購甜點清單」
+      const checkoutSummary = document.getElementById('checkout-summary');
+      if (cart.length === 0) {
+        checkoutSummary.innerHTML = `
+          <div class="text-center py-3 space-y-2">
+            <p class="text-xs sm:text-sm text-chocoLight">目前甜點籃還是空的喔～快去上面菜單挑選喜歡的甜點吧 🍰</p>
+            <a href="#menu" class="inline-block bg-white hover:bg-strawberry hover:text-white text-choco text-xs font-bold px-4 py-1.5 rounded-full border border-choco/25 transition-colors">
+              ✿ 前往甜點菜單挑選
+            </a>
+          </div>
+        `;
+      } else {
+        checkoutSummary.innerHTML = `
+          <div class="space-y-2">
+            ${cart.map(item => `
+              <div class="bg-white px-3 py-2 rounded-xl border border-choco/15 flex items-center justify-between gap-2 text-xs sm:text-sm">
+                <span class="font-bold text-choco truncate">✿ ${item.name}</span>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="changeCartQty(${item.id}, -1)" class="w-5 h-5 rounded-full bg-milktea text-choco font-bold text-xs">－</button>
+                  <span class="font-en font-bold">x${item.qty}</span>
+                  <button type="button" onclick="changeCartQty(${item.id}, 1)" class="w-5 h-5 rounded-full bg-milktea text-choco font-bold text-xs">＋</button>
+                  <span class="font-en font-bold text-strawberry w-16 text-right">NT$ ${item.price * item.qty}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="pt-2 border-t border-dashed border-choco/30 flex items-center justify-between text-xs sm:text-sm font-bold text-choco">
+            <button type="button" onclick="openCart()" class="text-strawberry underline hover:opacity-80">編輯甜點籃</button>
+            <span>總計（共 ${totalQty} 件）：<strong class="font-en text-base text-strawberry">NT$ ${totalPrice}</strong></span>
+          </div>
+        `;
+      }
+    }
+
+    // 4. 導覽列已完整展開於最頂部，無需漢堡選單折疊
+
+    // 5. 首頁輪播圖 (Slider) 控制
+    const heroSlides = document.querySelectorAll('.hero-slide');
+    const sliderDots = document.querySelectorAll('.slider-dot');
+    let slideIdx = 0;
+    let autoPlay;
+
+    function goSlide(n) {
+      slideIdx = (n + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach((s, i) => s.classList.toggle('active', i === slideIdx));
+      sliderDots.forEach((d, i) => {
+        if (i === slideIdx) {
+          d.classList.remove('w-2.5', 'bg-choco/25');
+          d.classList.add('w-6', 'bg-strawberry');
+        } else {
+          d.classList.remove('w-6', 'bg-strawberry');
+          d.classList.add('w-2.5', 'bg-choco/25');
+        }
+      });
+    }
+
+    function startAutoSlide() {
+      autoPlay = setInterval(() => goSlide(slideIdx + 1), 4500);
+    }
+
+    document.getElementById('prev-btn').addEventListener('click', () => {
+      clearInterval(autoPlay);
+      goSlide(slideIdx - 1);
+      startAutoSlide();
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      clearInterval(autoPlay);
+      goSlide(slideIdx + 1);
+      startAutoSlide();
+    });
+
+    sliderDots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        clearInterval(autoPlay);
+        goSlide(Number(dot.dataset.slide));
+        startAutoSlide();
+      });
+    });
+
+    // 6. 最新消息便利貼展開 / 收合
+    function toggleMemo(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    // 7. 預約單內嵌 Q&A 小方塊展開 + FAQ 手風琴展開 / 收合
+    function toggleInlineFaq() {
+      const panel = document.getElementById('inline-faq-panel');
+      const icon = document.getElementById('inline-faq-icon');
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+      if (icon) {
+        icon.classList.toggle('rotate-180');
+      }
+    }
+
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('open');
+      });
+    });
+
+    // 8. 滿滿可愛甜點 Emoji 傾瀉而下動畫特效
+    const dessertEmojis = ['🍰', '🍓', '🧁', '🍪', '🍮', '🍩', '🍒', '🎀', '✨', '💖', '🍰', '🍓'];
+    const rainLayer = document.getElementById('emoji-rain-layer');
+
+    function triggerDessertRain() {
+      // 一次產生 55 個滿滿的甜點 Emoji 從上方飄落
+      for (let i = 0; i < 55; i++) {
+        const span = document.createElement('span');
+        span.className = 'falling-emoji';
+        span.textContent = dessertEmojis[Math.floor(Math.random() * dessertEmojis.length)];
+
+        // 隨機水平位置、字體大小、飄落時間與延遲時間
+        const leftPos = Math.random() * 100;
+        const size = 24 + Math.random() * 24; // 24px ~ 48px
+        const duration = 2.4 + Math.random() * 2.2; // 2.4s ~ 4.6s
+        const delay = Math.random() * 1.4; // 0s ~ 1.4s 錯開落下
+
+        span.style.left = `${leftPos}vw`;
+        span.style.fontSize = `${size}px`;
+        span.style.animationDuration = `${duration}s`;
+        span.style.animationDelay = `${delay}s`;
+
+        rainLayer.appendChild(span);
+
+        // 動畫結束後自動移除 DOM 元素，保持網頁流暢不卡頓
+        setTimeout(() => {
+          span.remove();
+        }, (duration + delay) * 1000 + 200);
+      }
+    }
+
+    // 9. 線上預約表單送出處理 + 觸發甜點雨
+    const orderForm = document.getElementById('order-form');
+    const okModal = document.getElementById('ok-modal');
+    const okInfo = document.getElementById('ok-info');
+
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // 檢查購物車是否有商品
+      if (cart.length === 0) {
+        showCartToast('請先將喜歡的甜點加入甜點籃喔 🍰');
+        document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      const name = document.getElementById('user-name').value.trim();
+      const phone = document.getElementById('user-phone').value.trim();
+      const date = document.getElementById('order-date').value;
+      const time = document.getElementById('order-time').value;
+      const memo = document.getElementById('order-memo').value.trim() || '無特別備註';
+
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const itemsHtml = cart.map(item => `
+        <li class="flex justify-between">
+          <span>・${item.name} × ${item.qty}</span>
+          <span class="font-en font-bold">NT$ ${item.price * item.qty}</span>
+        </li>
+      `).join('');
+
+      // 填入預約確認內容
+      okInfo.innerHTML = `
+        <p><strong>✿ 預約人：</strong>${name}（${phone}）</p>
+        <p><strong>✿ 取貨時間：</strong>${date}｜${time}</p>
+        <div class="pt-1 border-t border-dashed border-choco/25">
+          <p class="font-bold mb-1">✿ 預約甜點明細：</p>
+          <ul class="space-y-0.5 text-chocoLight">${itemsHtml}</ul>
+          <p class="text-right font-bold text-strawberry pt-1">應付總金額：NT$ ${totalPrice}</p>
+        </div>
+        <p><strong>✿ 可愛備註：</strong>${memo}</p>
+      `;
+
+      // 顯示可愛確認小視窗
+      okModal.classList.remove('hidden');
+      okModal.classList.add('flex');
+
+      // 立刻撒下滿滿甜點 Emoji 雨！
+      triggerDessertRain();
+
+      // 清空購物車與重設表單
+      cart = [];
+      updateCartUI();
+      orderForm.reset();
+      setDefaultDate();
+    });
+
+    // 關閉預約成功彈窗
+    document.getElementById('ok-close').addEventListener('click', () => {
+      okModal.classList.add('hidden');
+      okModal.classList.remove('flex');
+    });
+
+    okModal.addEventListener('click', (e) => {
+      if (e.target === okModal) {
+        okModal.classList.add('hidden');
+        okModal.classList.remove('flex');
+      }
+    });
+
+    // 10. 設定預設取貨日期為 2 天後，並初始化菜單與輪播
+    function setDefaultDate() {
+      const dateInput = document.getElementById('order-date');
+      if (!dateInput) return;
+      const d = new Date();
+      d.setDate(d.getDate() + 2);
+      dateInput.value = d.toISOString().split('T')[0];
+    }
+
+    // 11. 活動宣傳彈窗 (Promo Modal) 與 關於我們獨立彈窗 (About Modal) 控制
+    const promoModal = document.getElementById('promo-modal');
+    const aboutModal = document.getElementById('about-modal');
+
+    function openPromoModal() {
+      promoModal.classList.remove('hidden');
+      promoModal.classList.add('flex');
+    }
+    function closePromoModal() {
+      promoModal.classList.add('hidden');
+      promoModal.classList.remove('flex');
+    }
+    promoModal.addEventListener('click', (e) => {
+      if (e.target === promoModal) closePromoModal();
+    });
+
+    function openAboutModal() {
+      aboutModal.classList.remove('hidden');
+      aboutModal.classList.add('flex');
+    }
+    function closeAboutModal() {
+      aboutModal.classList.add('hidden');
+      aboutModal.classList.remove('flex');
+    }
+    aboutModal.addEventListener('click', (e) => {
+      if (e.target === aboutModal) closeAboutModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMenu('all');
+      updateCartUI();
+      startAutoSlide();
+      setDefaultDate();
+
+      // 進入網頁時的可愛品牌加載動畫 (1.25秒後淡出，接著自動跳出最新活動宣傳通知)
+      const preloader = document.getElementById('page-preloader');
+      setTimeout(() => {
+        if (preloader) {
+          preloader.classList.add('fade-out');
+          setTimeout(() => {
+            preloader.style.display = 'none';
+            openPromoModal(); // 加載完畢後跳出最新活動宣傳視窗
+          }, 500);
+        }
+      }, 1250);
+    });
+  </script>
+</body>
+</html>
